@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Aesthetics - Tu Piel, Nuestra Pasión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --primary: #c9a07e;
+            --dark: #2d241e;
+            --soft: #fdfaf7;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-soft { background-color: var(--soft); }
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(253, 250, 247, 0.8), rgba(253, 250, 247, 0.8)), 
+                        url('https://images.unsplash.com/photo-1570172619382-35227702f306?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(201, 160, 126, 0.15);
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width .3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateY(-100%);
+        }
+        #mobile-menu.active { transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-soft text-stone-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/70 backdrop-blur-lg border-b border-stone-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center">
+                    <span class="text-2xl font-serif font-bold tracking-widest uppercase text-stone-900">Glow</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-10 text-sm font-medium tracking-widest uppercase">
+                    <a href="#inicio" class="nav-link text-stone-600 hover:text-primary transition">Inicio</a>
+                    <a href="#servicios" class="nav-link text-stone-600 hover:text-primary transition">Servicios</a>
+                    <a href="#sobre-mi" class="nav-link text-stone-600 hover:text-primary transition">Filosofía</a>
+                    <a href="#contacto" class="bg-stone-900 text-white px-8 py-3 rounded-full hover:bg-stone-700 transition">Agendar Cita</a>
+                </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-stone-900">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="absolute top-0 left-0 w-full bg-white z-[-1] shadow-xl p-8 pt-24 md:hidden">
+            <div class="flex flex-col space-y-6 text-center tracking-widest uppercase text-sm font-medium">
+                <a href="#inicio" class="text-stone-600">Inicio</a>
+                <a href="#servicios" class="text-stone-600">Servicios</a>
+                <a href="#sobre-mi" class="text-stone-600">Filosofía</a>
+                <a href="#contacto" class="text-primary font-bold">Reservar ahora</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="min-h-screen flex items-center pt-20 hero-gradient">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="animate-fade-in">
+                <h2 class="text-primary font-medium tracking-[0.3em] uppercase mb-4">Cosmetología Avanzada</h2>
+                <h1 class="text-5xl md:text-7xl font-serif text-stone-900 leading-tight mb-8">
+                    La belleza comienza cuando decides <span class="italic">ser tú misma.</span>
+                </h1>
+                <p class="text-lg text-stone-600 mb-10 max-w-lg leading-relaxed">
+                    Tratamientos faciales y corporales diseñados para resaltar tu luz natural. Ciencia y estética unidas en un entorno de paz absoluta.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5">
+                    <a href="#contacto" class="px-10 py-4 bg-primary text-white rounded-full font-bold hover:bg-[#b88d6a] transition shadow-xl shadow-primary/20 text-center">
+                        Reserva tu Diagnóstico
+                    </a>
+                    <a href="#servicios" class="px-10 py-4 border border-stone-200 text-stone-800 rounded-full font-bold hover:bg-white transition text-center">
+                        Nuestros Servicios
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:block relative">
+                <div class="relative z-10 rounded-t-[10rem] overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=800" alt="Skin Care" class="w-full h-[600px] object-cover">
+                </div>
+                <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-primary/10 rounded-full blur-3xl"></div>
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-stone-200/50 rounded-full blur-3xl"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-3xl md:text-5xl font-serif text-stone-900 mb-6">Tratamientos Exclusivos</h2>
+                <div class="h-1 w-20 bg-primary mx-auto mb-6"></div>
+                <p class="text-stone-500">Cada piel es una historia diferente. Analizamos tus necesidades para ofrecerte soluciones personalizadas y duraderas.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="service-card p-10 bg-soft rounded-[2.5rem] border border-stone-100">
+                    <div class="text-primary text-3xl mb-8"><i class="fas fa-magic"></i></div>
+                    <h3 class="text-2xl font-serif text-stone-900 mb-4">Limpieza Profunda Glow</h3>
+                    <p class="text-stone-600 mb-8">Elimina impurezas y renueva la textura de tu piel con nuestra técnica insignia de hidratación multicapa.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-stone-500">
+                        <li><i class="fas fa-check text-primary mr-2"></i> Peeling ultrasónico</li>
+                        <li><i class="fas fa-check text-primary mr-2"></i> Mascarilla LED</li>
+                    </ul>
+                    <span class="text-xl font-bold text-stone-900">$45.00</span>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="service-card p-10 bg-stone-900 text-white rounded-[2.5rem] shadow-2xl shadow-stone-400">
+                    <div class="text-primary text-3xl mb-8"><i class="fas fa-leaf"></i></div>
+                    <h3 class="text-2xl font-serif mb-4">Rejuvenecimiento Facial</h3>
+                    <p class="text-stone-400 mb-8">Tratamiento anti-edad con colágeno marino y masajes reafirmantes para una piel visiblemente más joven.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-stone-400">
+                        <li><i class="fas fa-check text-primary mr-2"></i> Ácido hialurónico</li>
+                        <li><i class="fas fa-check text-primary mr-2"></i> Radiofrecuencia</li>
+                    </ul>
+                    <span class="text-xl font-bold text-primary">$70.00</span>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="service-card p-10 bg-soft rounded-[2.5rem] border border-stone-100">
+                    <div class="text-primary text-3xl mb-8"><i class="fas fa-spa"></i></div>
+                    <h3 class="text-2xl font-serif text-stone-900 mb-4">Terapia Corporal Zen</h3>
+                    <p class="text-stone-600 mb-8">Masajes descontracturantes y drenaje linfático para liberar toxinas y reducir el estrés diario.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-stone-500">
+                        <li><i class="fas fa-check text-primary mr-2"></i> Maderoterapia</li>
+                        <li><i class="fas fa-check text-primary mr-2"></i> Piedras volcánicas</li>
+                    </ul>
+                    <span class="text-xl font-bold text-stone-900">$55.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-stone-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="flex-1">
+                    <h2 class="text-4xl font-serif text-stone-900 mb-8 leading-tight">Lo que dicen <br><span class="italic text-primary">nuestras pacientes</span></h2>
+                    <div class="space-y-8">
+                        <div class="bg-white p-8 rounded-3xl shadow-sm border-l-4 border-primary">
+                            <p class="text-stone-600 italic mb-6">"Mi piel cambió por completo después de tres sesiones. No solo es el tratamiento, es la paz que sientes al estar en el centro."</p>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-stone-200 rounded-full overflow-hidden">
+                                    <img src="https://i.pravatar.cc/100?u=1" alt="avatar">
+                                </div>
+                                <div>
+                                    <p class="font-bold text-stone-900">Mariana Rodríguez</p>
+                                    <p class="text-xs text-stone-400 uppercase tracking-widest">Paciente Fiel</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&q=80&w=400" class="rounded-3xl h-64 w-full object-cover" alt="cosmetic 1">
+                    <img src="https://images.unsplash.com/photo-1570172619382-35227702f306?auto=format&fit=crop&q=80&w=400" class="rounded-3xl h-80 w-full object-cover -mt-10" alt="cosmetic 2">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="contacto" class="py-32 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="bg-soft rounded-[3rem] p-8 md:p-16 border border-stone-100 flex flex-col md:flex-row gap-16">
+                <div class="flex-1">
+                    <h2 class="text-4xl font-serif text-stone-900 mb-6">Agenda tu visita</h2>
+                    <p class="text-stone-600 mb-8">Estamos listos para escucharte. Déjanos tus datos y nos pondremos en contacto para confirmar tu espacio.</p>
+                    <div class="space-y-4 text-stone-600">
+                        <p><i class="fas fa-map-marker-alt text-primary mr-3"></i> Av. Estética 123, Ciudad Salud</p>
+                        <p><i class="fas fa-phone text-primary mr-3"></i> +1 234 567 890</p>
+                        <p><i class="fas fa-envelope text-primary mr-3"></i> hola@glowestetica.com</p>
+                    </div>
+                </div>
+                <div class="flex-1 bg-white p-8 rounded-3xl shadow-xl shadow-stone-200/50">
+                    <form class="space-y-4">
+                        <input type="text" placeholder="Nombre completo" class="w-full px-5 py-4 bg-stone-50 rounded-xl focus:ring-2 focus:ring-primary outline-none transition">
+                        <input type="email" placeholder="Correo electrónico" class="w-full px-5 py-4 bg-stone-50 rounded-xl focus:ring-2 focus:ring-primary outline-none transition">
+                        <select class="w-full px-5 py-4 bg-stone-50 rounded-xl focus:ring-2 focus:ring-primary outline-none transition text-stone-400">
+                            <option>Selecciona un tratamiento</option>
+                            <option>Limpieza Profunda</option>
+                            <option>Rejuvenecimiento</option>
+                            <option>Corporal</option>
+                        </select>
+                        <button type="submit" class="w-full py-4 bg-stone-900 text-white rounded-xl font-bold hover:bg-stone-700 transition">Enviar Solicitud</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-16 border-b border-stone-800 pb-16">
+                <span class="text-3xl font-serif font-bold text-white tracking-widest uppercase">Glow</span>
+                <div class="flex gap-10 text-sm font-medium tracking-widest uppercase">
+                    <a href="#" class="hover:text-primary transition">Privacidad</a>
+                    <a href="#" class="hover:text-primary transition">Términos</a>
+                    <a href="#" class="hover:text-primary transition">Instagram</a>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-xs tracking-[0.2em] uppercase">
+                <p>&copy; 2024 Glow Aesthetics Studio. Designed for Excellence.</p>
+                <div class="flex gap-6">
+                    <i class="fab fa-instagram hover:text-white transition cursor-pointer"></i>
+                    <i class="fab fa-facebook-f hover:text-white transition cursor-pointer"></i>
+                    <i class="fab fa-whatsapp hover:text-white transition cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
